@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.fasteat.itq.app-mergeDebugResources-53:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\luise\\.gradle\\caches\\9.0.0\\transforms\\3ac54d5fd6ed207babb92fc6f8521699\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

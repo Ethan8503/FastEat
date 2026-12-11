@@ -1,0 +1,15 @@
+# FastEat — ITQ
+Prototipo académico Android Kotlin / Compose. No compilado ni probado en un dispositivo en el entorno de generación.
+
+## Abrir
+1. Descomprime y abre la carpeta FastEat (la que contiene settings.gradle.kts) en Android Studio. Usa JDK 17 y SDK Android 35. Si pide Gradle, selecciona Gradle 8.9. No se incluye el binario del wrapper; puedes generarlo con una instalación local de Gradle (`gradle wrapper --gradle-version 8.9`) o seleccionar una distribución local en Android Studio. Requiere internet para descargar dependencias.
+2. En Firebase Console crea un proyecto, añade Android con paquete `com.fasteat.itq`, descarga `google-services.json` a `app/` y vuelve a sincronizar Gradle. Sin este archivo la app muestra una pantalla de configuración pendiente.
+3. Habilita Authentication con correo/contraseña, crea Firestore y Storage. Publica firestore.rules y storage.rules desde la consola o con Firebase CLI. Storage y Cloud Functions pueden exigir plan Blaze; revisa facturación antes de habilitarlo.
+4. En Firestore crea documento `config/campus` con campos numéricos `lat` y `lng` correspondientes al punto real del campus (verifica las coordenadas en un mapa). El prototipo verifica distancia radial de 3 km al confirmar.
+5. Ejecuta en el celular, crea una cuenta de estudiante y otra de cafetería. Para conceder permisos de cafetería, desde un equipo con Node 22 y credenciales administrativas del proyecto (Application Default Credentials, por ejemplo configuradas mediante Google Cloud CLI), ejecuta en `functions`: `npm install` y `node admin.js correo@ejemplo.com`. Cierra y abre sesión. Nunca incluyas credenciales administrativas en la app ni en el ZIP.
+6. Para notificaciones: instala Firebase CLI, inicia sesión, selecciona tu proyecto con `firebase use --add`, ejecuta `npm install` en functions y desde la raíz `firebase deploy --only functions,firestore:rules,storage`. El cambio de preparando a listo activa una notificación FCM al último dispositivo registrado del cliente. Concede permisos de notificaciones y GPS.
+7. Como administrador agrega productos con descripción, categoría, precio y fotografía. Para editar copia el ID mostrado y vuelve a introducir los campos. Prueba con dos cuentas: agrega al carrito, confirma cerca del campus, cambia los estados desde cafetería y verifica la notificación.
+
+## Modelo y límites
+Se usa precio_centavos y total_centavos (enteros) en lugar de precio y total del PRD para evitar errores de redondeo. Se añaden users para token FCM, config para coordenadas y resumen en órdenes. Los roles se controlan por custom claims; no hay pagos en línea. La ubicación y los importes se validan en cliente, no en servidor: para producción debe añadirse validación de precios/disponibilidad en backend y medidas contra manipulación GPS. No hay garantía de entrega de notificaciones ni limpieza automática de fotos. La app usa un token por usuario. No se han comprobado compilación, credenciales, GPS ni despliegue. No hay APK incluido.
+    
