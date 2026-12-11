@@ -1,15 +1,39 @@
-# FastEat — ITQ
-Prototipo académico Android Kotlin / Compose. No compilado ni probado en un dispositivo en el entorno de generación.
+@"
+# FastEat - Pedidos Anticipados para Cafetería
 
-## Abrir
-1. Descomprime y abre la carpeta FastEat (la que contiene settings.gradle.kts) en Android Studio. Usa JDK 17 y SDK Android 35. Si pide Gradle, selecciona Gradle 8.9. No se incluye el binario del wrapper; puedes generarlo con una instalación local de Gradle (`gradle wrapper --gradle-version 8.9`) o seleccionar una distribución local en Android Studio. Requiere internet para descargar dependencias.
-2. En Firebase Console crea un proyecto, añade Android con paquete `com.fasteat.itq`, descarga `google-services.json` a `app/` y vuelve a sincronizar Gradle. Sin este archivo la app muestra una pantalla de configuración pendiente.
-3. Habilita Authentication con correo/contraseña, crea Firestore y Storage. Publica firestore.rules y storage.rules desde la consola o con Firebase CLI. Storage y Cloud Functions pueden exigir plan Blaze; revisa facturación antes de habilitarlo.
-4. En Firestore crea documento `config/campus` con campos numéricos `lat` y `lng` correspondientes al punto real del campus (verifica las coordenadas en un mapa). El prototipo verifica distancia radial de 3 km al confirmar.
-5. Ejecuta en el celular, crea una cuenta de estudiante y otra de cafetería. Para conceder permisos de cafetería, desde un equipo con Node 22 y credenciales administrativas del proyecto (Application Default Credentials, por ejemplo configuradas mediante Google Cloud CLI), ejecuta en `functions`: `npm install` y `node admin.js correo@ejemplo.com`. Cierra y abre sesión. Nunca incluyas credenciales administrativas en la app ni en el ZIP.
-6. Para notificaciones: instala Firebase CLI, inicia sesión, selecciona tu proyecto con `firebase use --add`, ejecuta `npm install` en functions y desde la raíz `firebase deploy --only functions,firestore:rules,storage`. El cambio de preparando a listo activa una notificación FCM al último dispositivo registrado del cliente. Concede permisos de notificaciones y GPS.
-7. Como administrador agrega productos con descripción, categoría, precio y fotografía. Para editar copia el ID mostrado y vuelve a introducir los campos. Prueba con dos cuentas: agrega al carrito, confirma cerca del campus, cambia los estados desde cafetería y verifica la notificación.
+## 1. Título y Datos del Proyecto
+- **Aplicación:** FastEat
+- **PRD seleccionado:** 4. FastEat: Pedidos Anticipados para Cafetería (Firestore, Storage, Geofencing, FCM)
+- **Estudiante:** [Luis Etan Perez Garcia 241410184]
+- **Asignatura:** Tópicos Avanzados de Programación (SCD-1027)
+- **Institución:** TecNM Campus Querétaro
+- **Periodo escolar:** Agosto - Diciembre 2026
 
-## Modelo y límites
-Se usa precio_centavos y total_centavos (enteros) en lugar de precio y total del PRD para evitar errores de redondeo. Se añaden users para token FCM, config para coordenadas y resumen en órdenes. Los roles se controlan por custom claims; no hay pagos en línea. La ubicación y los importes se validan en cliente, no en servidor: para producción debe añadirse validación de precios/disponibilidad en backend y medidas contra manipulación GPS. No hay garantía de entrega de notificaciones ni limpieza automática de fotos. La app usa un token por usuario. No se han comprobado compilación, credenciales, GPS ni despliegue. No hay APK incluido.
-    
+## 2. Visión General y Roles
+- **Problema que resuelve:** Agiliza los pedidos anticipados en la cafetería del ITQ, evitando filas y avisando al estudiante cuando su orden está lista para recoger.
+- **Roles de usuario:**
+    - **Cliente / Estudiante:** Consulta el menú, realiza pedidos anticipados y recibe avisos del estado de su pedido.
+    - **Administrador / Cafetería:** Agrega o edita productos del menú y gestiona las órdenes recibidas.
+
+## 3. Matriz de Requisitos Técnicos
+- **Persistencia NoSQL y Storage:** Cloud Firestore (productos y pedidos en tiempo real) y Firebase Storage (imágenes del menú).
+- **Ubicación / Geofencing:** Detección de proximidad alrededor de la cafetería del ITQ.
+- **Notificaciones (FCM):** Notificaciones push mediante Firebase Cloud Messaging (`EatMessagingService`) y alertas locales de pedido listo.
+- **Arquitectura:** Aplicación Android en Kotlin con Jetpack Compose y backend serverless en Firebase Functions.
+
+## 4. Demostración Visual
+[Agrega aquí capturas de pantalla del emulador AVD o dispositivo físico guardadas en una carpeta como screenshots/]
+
+## 5. Instrucciones de Compilación y Ejecución
+- **Prerrequisitos:** Android Studio, JDK 17, Android 8.0+ (API 26+).
+- **Clonar y abrir:** Clona `https://github.com/Ethan8503/FastEat.git`, abre la carpeta del proyecto en Android Studio y sincroniza Gradle.
+- **Firebase:** Asegúrate de contar con `app/google-services.json` en el módulo de aplicación.
+
+## 6. Ejecución de Pruebas
+- **Pruebas unitarias (JUnit 4):** ``./gradlew test``
+- **Pruebas de interfaz (Espresso):** ``./gradlew connectedDebugAndroidTest``
+
+## 7. Cuentas de Prueba (Demo Accounts)
+- **Cuenta Estudiante:** [luisetan72gmail.com/ 123456]
+- **Cuenta Administrador:** [l24140184@gmailcom / 123456]
+  "@ | Out-File -FilePath README.md -Encoding utf8
